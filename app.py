@@ -1,8 +1,8 @@
 import streamlit as st
-from ch import ch
-from sent import sent
-from sum import sum
-from pdf import pdf
+from src.ch import ch
+from src.sent import sent
+from src.sum import sum
+from src.pdf import pdf
 
 st.set_page_config(page_title="AI Assistant", layout="wide")
 

@@ -1,7 +1,8 @@
 import re
 import pickle
 import numpy as np
-import os
+from pathlib import Path
+
 
 def cleancode(text):
     text = text.lower()
@@ -9,10 +10,10 @@ def cleancode(text):
     return text
 
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-
-MODEL_PATH = os.path.join(BASE_DIR, "sentiment_model.pkl")
-VECTORIZER_PATH = os.path.join(BASE_DIR, "vectorizer.pkl")
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = BASE_DIR / "data"
+MODEL_PATH = DATA_DIR / "sentiment_model.pkl"
+VECTORIZER_PATH = DATA_DIR / "vectorizer.pkl"
 
 with open(MODEL_PATH, "rb") as f:
     model = pickle.load(f)

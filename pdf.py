@@ -29,7 +29,7 @@ def pdf(uploaded_file, question):
     chunk_embeddings = embedder.encode(chunks)
     
     dimension = chunk_embeddings.shape[1]
-    index = faiss.IndexFlatL2(dimension)
+    index=faiss.IndexFlatL2(dimension)
     index.add(np.array(chunk_embeddings))
     
     q_emb = embedder.encode([question])
