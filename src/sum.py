@@ -1,6 +1,7 @@
-from huggingface_hub import InferenceClient
+from groq import Groq
+import streamlit as st
 
-client = InferenceClient("meta-llama/Meta-Llama-3-8B-Instruct")
+client = Groq(api_key=st.secrets["GROQ_API_KEY"])
 
 SYSTEM_PROMPT = (
     "You are a professional text summarizer. "

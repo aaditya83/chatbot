@@ -1,8 +1,10 @@
 streamlit
 huggingface_hub
 pypdf
-sentence_transformers
+sentence-transformers
 faiss-cpu
 numpy
 pandas
 scikit-learn
+langfuse
+groq

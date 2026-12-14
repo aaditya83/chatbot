@@ -1,13 +1,14 @@
 from groq import Groq
 import streamlit as st
 
-MODEL = "llama-3.3-70b-versatile"
+MODEL = "openai/gpt-oss-20b"
 
 messages = [
     {"role": "system", "content": "You are a helpful AI assistant. Answer clearly and concisely."}
 ]
 
-client = Groq(api_key=st.secrets["GROQ_API_KEY"])
+api_key = st.secrets["GROQ_API_KEY"].strip()
+client = Groq(api_key=api_key)
 
 def ch(user_input):
     messages.append({"role": "user", "content": user_input})
